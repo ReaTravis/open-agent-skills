@@ -1,0 +1,15 @@
+/* Example design tokens. Replace with your own file. */
+:root {
+  --color-bg: #101319;
+  --color-surface: #181c24;
+  --color-border: #3a4150;
+  --color-text: #e8ebf0;
+  --color-text-muted: #9aa3b2;
+  --color-accent: #6aa6e0;
+  --color-warning: #e8a23a;
+  --color-success: #5fb98a;
+  --color-danger: #e06a6a;
+  --font-sans: "Manrope", "Helvetica Neue", sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+  --radius-md: 8px;
+}

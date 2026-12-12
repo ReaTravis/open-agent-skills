@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1286" height="512" viewBox="0 0 1286 512">
+<rect width="1286" height="512" fill="#101319"/>
+<text x="48" y="66" font-family="'Manrope', system-ui, sans-serif" font-size="22" font-weight="700" fill="#e8ebf0" text-anchor="start">Agent work loop</text>
+<text x="48" y="90" font-family="'Manrope', system-ui, sans-serif" font-size="13" font-weight="400" fill="#9aa3b2" text-anchor="start">One pass of plan, act, observe, check. A person can answer from the approval step.</text>
+<polyline points="198,186.0 308,186.0" fill="none" stroke="#9aa3b2" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="308,186.0 299.0,190.95 299.0,181.05" fill="#9aa3b2"/>
+<polyline points="458,186.0 568,186.0" fill="none" stroke="#9aa3b2" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="568,186.0 559.0,190.95 559.0,181.05" fill="#9aa3b2"/>
+<polyline points="718,186.0 828,186.0" fill="none" stroke="#9aa3b2" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="828,186.0 819.0,190.95 819.0,181.05" fill="#9aa3b2"/>
+<polyline points="978,186.0 1088,186.0" fill="none" stroke="#9aa3b2" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="1088,186.0 1079.0,190.95 1079.0,181.05" fill="#9aa3b2"/>
+<text x="1033.0" y="178.0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="400" fill="#e8ebf0" text-anchor="middle">yes</text>
+<polyline points="903.0,154 903.0,128 123.0,128 123.0,154" fill="none" stroke="#9aa3b2" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="123.0,154 118.05,145.0 127.95,145.0" fill="#9aa3b2"/>
+<text x="513.0" y="120" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="400" fill="#e8ebf0" text-anchor="middle">not yet</text>
+<polyline points="383.0,218 383.0,340.0 568,340.0" fill="none" stroke="#e8a23a" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<polygon points="568,340.0 559.0,344.95 559.0,335.05" fill="#e8a23a"/>
+<text x="475.5" y="332.0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="400" fill="#e8ebf0" text-anchor="middle">needs approval</text>
+<polyline points="643.0,308 643.0,218" fill="none" stroke="#e8a23a" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<polygon points="643.0,218 647.95,227.0 638.05,227.0" fill="#e8a23a"/>
+<text x="652.0" y="267.0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="400" fill="#e8ebf0" text-anchor="start">approved</text>
+<polyline points="903.0,218 903.0,308" fill="none" stroke="#9aa3b2" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="903.0,308 898.05,299.0 907.95,299.0" fill="#9aa3b2"/>
+<text x="912.0" y="267.0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="400" fill="#e8ebf0" text-anchor="start">limit</text>
+<rect x="48" y="154" width="150" height="64" rx="8.0" fill="#181c24" stroke="#3a4150" stroke-width="2"/>
+<text x="123.0" y="183.0" font-family="'Manrope', system-ui, sans-serif" font-size="15" font-weight="700" fill="#e8ebf0" text-anchor="middle">Plan</text>
+<text x="123.0" y="201.0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="400" fill="#9aa3b2" text-anchor="middle">pick the next step</text>
+<rect x="308" y="154" width="150" height="64" rx="8.0" fill="#181c24" stroke="#6aa6e0" stroke-width="2"/>
+<text x="383.0" y="183.0" font-family="'Manrope', system-ui, sans-serif" font-size="15" font-weight="700" fill="#e8ebf0" text-anchor="middle">Act</text>
+<text x="383.0" y="201.0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="400" fill="#9aa3b2" text-anchor="middle">call a tool</text>
+<rect x="568" y="154" width="150" height="64" rx="8.0" fill="#181c24" stroke="#3a4150" stroke-width="2"/>
+<text x="643.0" y="183.0" font-family="'Manrope', system-ui, sans-serif" font-size="15" font-weight="700" fill="#e8ebf0" text-anchor="middle">Observe</text>
+<text x="643.0" y="201.0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="400" fill="#9aa3b2" text-anchor="middle">read the result</text>
+<rect x="828" y="154" width="150" height="64" rx="8.0" fill="#181c24" stroke="#6aa6e0" stroke-width="2"/>
+<text x="903.0" y="183.0" font-family="'Manrope', system-ui, sans-serif" font-size="15" font-weight="700" fill="#e8ebf0" text-anchor="middle">Check</text>
+<text x="903.0" y="201.0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="400" fill="#9aa3b2" text-anchor="middle">goal met?</text>
+<rect x="1088" y="154" width="150" height="64" rx="8.0" fill="#181c24" stroke="#5fb98a" stroke-width="2"/>
+<text x="1163.0" y="183.0" font-family="'Manrope', system-ui, sans-serif" font-size="15" font-weight="700" fill="#e8ebf0" text-anchor="middle">Done</text>
+<text x="1163.0" y="201.0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="400" fill="#9aa3b2" text-anchor="middle">show evidence</text>
+<rect x="568" y="308" width="150" height="64" rx="8.0" fill="#181c24" stroke="#e8a23a" stroke-width="2"/>
+<text x="643.0" y="337.0" font-family="'Manrope', system-ui, sans-serif" font-size="15" font-weight="700" fill="#e8ebf0" text-anchor="middle">Ask a person</text>
+<text x="643.0" y="355.0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="400" fill="#9aa3b2" text-anchor="middle">approval needed</text>
+<rect x="828" y="308" width="150" height="64" rx="8.0" fill="#181c24" stroke="#e06a6a" stroke-width="2"/>
+<text x="903.0" y="337.0" font-family="'Manrope', system-ui, sans-serif" font-size="15" font-weight="700" fill="#e8ebf0" text-anchor="middle">Stopped</text>
+<text x="903.0" y="355.0" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="400" fill="#9aa3b2" text-anchor="middle">budget used</text>
+<circle cx="714" cy="306" r="10" fill="#101319" stroke="#6aa6e0" stroke-width="1.5"/>
+<text x="714" y="310" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#6aa6e0" text-anchor="middle">1</text>
+<circle cx="58" cy="402" r="10" fill="#101319" stroke="#6aa6e0" stroke-width="1.5"/>
+<text x="58" y="406" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#6aa6e0" text-anchor="middle">1</text>
+<text x="78" y="406" font-family="'Manrope', system-ui, sans-serif" font-size="13" font-weight="400" fill="#e8ebf0" text-anchor="start">Say who must answer, what they are approving, and what happens if nobody does.</text>
+<circle cx="974" cy="152" r="10" fill="#101319" stroke="#6aa6e0" stroke-width="1.5"/>
+<text x="974" y="156" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#6aa6e0" text-anchor="middle">2</text>
+<circle cx="58" cy="424" r="10" fill="#101319" stroke="#6aa6e0" stroke-width="1.5"/>
+<text x="58" y="428" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#6aa6e0" text-anchor="middle">2</text>
+<text x="78" y="428" font-family="'Manrope', system-ui, sans-serif" font-size="13" font-weight="400" fill="#e8ebf0" text-anchor="start">Record when the last check ran and when the next one is due.</text>
+<circle cx="974" cy="306" r="10" fill="#101319" stroke="#6aa6e0" stroke-width="1.5"/>
+<text x="974" y="310" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#6aa6e0" text-anchor="middle">3</text>
+<circle cx="58" cy="446" r="10" fill="#101319" stroke="#6aa6e0" stroke-width="1.5"/>
+<text x="58" y="450" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#6aa6e0" text-anchor="middle">3</text>
+<text x="78" y="450" font-family="'Manrope', system-ui, sans-serif" font-size="13" font-weight="400" fill="#e8ebf0" text-anchor="start">Keep partial output and list what was already changed.</text>
+</svg>
