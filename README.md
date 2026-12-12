@@ -1,6 +1,6 @@
 # Open agent skills
 
-A small set of original skills in the Agent Skills format: one folder per skill, each with a SKILL.md that Claude Code, Cursor and other agents can load. They cover areas where people search for help and where I found few good options: reviewing agent interfaces for hidden states, turning design tokens into diagrams, screening drafts before they go out, improving a skill with evidence, tailoring a resume without inventing anything, and editing prose so it sounds written by a person. A few prompt packs sit alongside for people who want the ideas without installing anything.
+A small set of original skills in the Agent Skills format: one folder per skill, each with a SKILL.md that Claude Code, Cursor and other agents can load. They cover reviewing agent interfaces for hidden states, turning design tokens into diagrams, screening drafts before they go out, improving a skill with evidence, tailoring a resume without inventing anything, and editing prose so it sounds written by a person. A few prompt packs sit alongside for people who want the ideas without installing anything.
 
 Everything here is written from scratch and released under the MIT license.
 
@@ -39,10 +39,6 @@ Paths differ between agents and versions, so check your agent's documentation if
 | [prompts/resume-tailoring.md](prompts/resume-tailoring.md) | Six prompts for tailoring, gap finding, bullet rewrites and interview prep |
 | [prompts/human-writing.md](prompts/human-writing.md) | Five prompts for editing generic drafts |
 | [prompts/ui-design-critique.md](prompts/ui-design-critique.md) | Six prompts for critiquing screens and flows |
-
-## Why these
-
-I looked at what people search for and star before writing anything. Google autocomplete for "claude skill for" and "ai prompt for" kept offering writing like a human, resume tailoring, UI and UX design and job search. GitHub's agent-skills topics are crowded with design taste and coding-workflow skills, and thin on anything about how a person oversees a long-running agent. The skills above go where the demand showed up and the supply looked light. The dated evidence is in [docs/demand-research.md](docs/demand-research.md).
 
 ## Checking the skills
 
