@@ -1,6 +1,6 @@
 # Open agent skills
 
-A small set of original skills in the Agent Skills format: one folder per skill, each with a SKILL.md that Claude Code, Cursor and other agents can load. They cover reviewing agent interfaces for hidden states, turning design tokens into diagrams, screening drafts before they go out, improving a skill with evidence, tailoring a resume without inventing anything, and editing prose so it sounds written by a person. A few prompt packs sit alongside for people who want the ideas without installing anything.
+A small set of original skills in the Agent Skills format: one folder per skill, each with a SKILL.md that Claude Code, Cursor and other agents can load. They cover reviewing agent interfaces for hidden states, turning design tokens into diagrams, screening drafts before they go out, improving a skill with evidence, tailoring a resume without inventing anything, editing prose so it sounds written by a person, and running planned software work as a graph of skills with human checkpoints. A few prompt packs sit alongside for people who want the ideas without installing anything.
 
 Everything here is written from scratch and released under the MIT license.
 
@@ -32,6 +32,31 @@ Paths differ between agents and versions, so check your agent's documentation if
 | [resume-tailor](skills/resume-tailor) | Tailors a resume to a posting using only facts you supplied, flags gaps as questions and logs every change. |
 | [human-prose-edit](skills/human-prose-edit) | Edits a draft for specificity, rhythm and a clear point, and asks you for details instead of inventing them. |
 
+## Switchyard workflow
+
+[Switchyard](skills/switchyard/references/workflow.md) is twelve skills that work as one graph. Install all twelve together, because they route between each other.
+
+| Skill | What it does |
+|---|---|
+| [switchyard](skills/switchyard) | Front door. Sorts a request into the light lane or the full lane, keeps the ledger, and names the next skill. |
+| [switchyard-context](skills/switchyard-context) | Keeps one short project context file with commands, conventions and hard rules. |
+| [switchyard-brief](skills/switchyard-brief) | Analyst. Turns a rough idea into a one-page brief with intent, what must not change, and out of scope. |
+| [switchyard-spec](skills/switchyard-spec) | Product. Writes numbered, testable requirements with acceptance checks. |
+| [switchyard-architecture](skills/switchyard-architecture) | Architect. Records technical decisions, interfaces and test levels. |
+| [switchyard-interaction](skills/switchyard-interaction) | Interaction designer. Designs states, flows and copy, including failure and recovery. |
+| [switchyard-slice](skills/switchyard-slice) | Planner. Breaks the work into ordered stories, each with a read list of at most eight entries. |
+| [switchyard-change-card](skills/switchyard-change-card) | Light lane. Writes a half-page change card for a small change. |
+| [switchyard-build](skills/switchyard-build) | Builder. Implements one story or change card and stops at built. |
+| [switchyard-review](skills/switchyard-review) | Reviewer. Returns a verdict that sends work forward or back to the layer where the problem started. |
+| [switchyard-replan](skills/switchyard-replan) | Routes work back to the earliest layer that is wrong and marks downstream artifacts stale. |
+| [switchyard-retro](skills/switchyard-retro) | Closes a finished epic and proposes edits to the project context. |
+
+To copy all twelve into Claude Code for one project:
+
+```
+cp -r skills/switchyard* .claude/skills/
+```
+
 ## Prompt packs
 
 | File | Use |
@@ -55,6 +80,15 @@ python3 skills/tokens-to-diagram/scripts/render_diagram.py --tokens skills/token
 ```
 
 It needs Python 3 and Pillow.
+
+To check a Switchyard project's ledger and artifacts, run this from the repository root, with the path of the project that holds `.switchyard/`:
+
+```
+python3 skills/switchyard/scripts/ledger_check.py path/to/project
+python3 skills/switchyard/scripts/test_ledger_check.py
+```
+
+The first command exits with 1 when it finds an error and names the file and line. The second runs its tests against the example projects in `skills/switchyard/examples/ledger-check/`. Both need only Python 3.
 
 ## How the skills get better
 

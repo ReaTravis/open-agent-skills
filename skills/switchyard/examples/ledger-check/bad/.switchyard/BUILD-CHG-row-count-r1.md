@@ -1,0 +1,23 @@
+---
+id: BUILD-CHG-row-count-r1
+type: build
+status: built
+rev: 1
+upstream: [CHG-row-count@1]
+approved_by: 
+approved_on: 
+---
+
+# BUILD-CHG-row-count-r1
+
+## Summary for downstream
+Short summary for the next skill.
+
+## Revision range
+Baseline a1 to b2
+
+## Handoff
+- Decided in conversation: nothing beyond the body.
+- Options rejected, and why: none.
+- Open questions: none.
+- Assumptions: [confirm: person] none open.

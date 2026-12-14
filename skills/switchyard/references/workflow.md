@@ -1,0 +1,149 @@
+# Switchyard
+
+A workflow of twelve small skills for planned AI-assisted software work. Each skill owns one role, reads one written artifact, writes the next one, and stops at a human checkpoint where a person can steer, check, override or take over. Review can send work back to the earliest layer that was wrong. A light lane handles small changes and a full lane handles large ones.
+
+Everything is plain Markdown in the Agent Skills format, so Claude Code, Cursor and other agents that load SKILL.md files can use it.
+
+## The graph
+
+```mermaid
+flowchart TD
+  R["Request"] --> T{"switchyard triage<br/>six questions"}
+  T -->|"all six yes"| CC["change card"]
+  CC --> HL(["person approves card"])
+  HL --> BU
+
+  T -->|"any no"| BR
+
+  subgraph Full["Full lane planning"]
+    direction TB
+    BR["brief"] --> H1(["person approves brief"])
+    H1 --> SP["spec"]
+    SP --> H2(["person approves spec"])
+    H2 --> AR["architecture"]
+    H2 --> UX["interaction<br/>UI changes only"]
+    AR <-->|"reconcile"| UX
+    AR --> H3(["person approves design"])
+    UX --> H3
+    H3 --> SL["slice"]
+    SL --> H4(["person approves queue"])
+  end
+
+  H4 --> BU["build one story or card"]
+  BU --> RV["review<br/>quick or full"]
+  RV --> V{"verdict"}
+  V -->|"accept"| H5(["person marks done"])
+  H5 -->|"epic complete"| RT["retro"]
+  RT --> CX["context.md updated"]
+  V -->|"fix, 2 rounds at most"| BU
+  V -->|"reslice, redesign,<br/>respec, rebrief"| RP["replan"]
+  BU -->|"escalation trigger"| RP
+  RP -->|"origin layer and everything<br/>below it goes stale"| Full
+```
+
+Rounded boxes are human checkpoints. Nothing moves past one until a person sets the artifact to approved. A change card that outgrows the light lane goes through replan into the full lane.
+
+## Skills
+
+| Skill | Role | Writes |
+|---|---|---|
+| [switchyard](../SKILL.md) | Front door: triage, ledger, next step | ledger |
+| [switchyard-context](../../switchyard-context) | Keeps one short repository context file | context |
+| [switchyard-brief](../../switchyard-brief) | Analyst: fixes the intent | brief |
+| [switchyard-spec](../../switchyard-spec) | Product: numbered requirements and checks | spec |
+| [switchyard-architecture](../../switchyard-architecture) | Architect: decision records, interfaces, test levels | design |
+| [switchyard-interaction](../../switchyard-interaction) | Interaction designer: states, flows, copy | interaction |
+| [switchyard-slice](../../switchyard-slice) | Planner: stories with short read lists | stories |
+| [switchyard-change-card](../../switchyard-change-card) | Light lane: half-page change card | change card |
+| [switchyard-build](../../switchyard-build) | Builder: one story per fresh session | build report |
+| [switchyard-review](../../switchyard-review) | Reviewer: verdict and routing | review report |
+| [switchyard-replan](../../switchyard-replan) | Goes back to the right layer | replan note |
+| [switchyard-retro](../../switchyard-retro) | Closes an epic and edits the context | retro |
+
+## Light lane or full lane
+
+The front door asks six questions. All six yes means light.
+
+1. Can the goal be said in one sentence without "and"?
+2. Does it leave every external contract alone (API, data schema, permissions, billing, legal copy)?
+3. Can one reverted commit undo it?
+4. Could a person write the acceptance check today?
+5. Does it fit one build session, about 300 changed lines?
+6. Does it avoid a new user-visible state or flow?
+
+Money, safety, regulated and contracted work goes full regardless. You can override the lane at any time, and the ledger records who did.
+
+A light change that touches more than two files beyond its card, needs a contract change, grows a new state, hits an unanswered product question, or fails review twice moves to the full lane through replan. The card becomes the seed of the brief, so the thinking already done is kept.
+
+## What a person controls
+
+Every checkpoint offers four moves.
+
+- Approve: you set the artifact to approved. No skill does this for you, and only you mark a story done.
+- Steer: you comment, the skill revises, and the checkpoint reopens.
+- Override: you state the decision. It is recorded with your name and the work continues from it.
+- Take over: you edit the artifact or do the step yourself. The next skill checks your version before it continues.
+
+## Design choices
+
+- **Artifacts carry the memory.** Each one pins the revision of its upstream, opens with a short summary for the next skill, and ends with a handoff block holding decisions made in conversation, rejected options and tagged assumptions.
+- **Entry gates fail fast.** A skill checks the upstream exit checklist before it starts and reports gaps by number.
+- **Read lists keep sessions small.** Each story names at most eight things to read. Opening anything else is logged as a context escape.
+- **One independent review per diff.** The builder verifies its own work with real command output. The reviewer inspects the diff range once, and later rounds rerun every covered check and apply the defect and risk lenses only to new ranges.
+- **Loops have a budget.** Two fix rounds, then a person takes over. Replans that reach the brief or spec need a checkpoint.
+- **Stale propagates down.** When an upstream artifact changes, everything pinned to the old revision is marked stale and revalidated by diff.
+
+## Install
+
+Copy all twelve skill folders together. They route between each other, so a partial install will stall.
+
+```
+# Claude Code, for one project
+cp -r skills/switchyard* .claude/skills/
+
+# Claude Code, for every project
+cp -r skills/switchyard* ~/.claude/skills/
+
+# Cursor, for one project
+cp -r skills/switchyard* .cursor/skills/
+```
+
+Paths differ between agents and versions, so check your agent's documentation if the skills do not show up. Then ask for "switchyard" with a request, for example "use switchyard to add saved views to the orders table". Artifacts are written to `.switchyard/` in your project. Commit that folder if you want the history.
+
+## Check the ledger
+
+`scripts/ledger_check.py` in the switchyard skill folder checks a project's `.switchyard/` folder. It uses only the Python standard library.
+
+```
+python3 skills/switchyard/scripts/ledger_check.py path/to/project
+```
+
+It exits with 0 when there are no errors, 1 when there are, and 2 when the project has no `.switchyard/` folder or ledger. Warnings do not fail the run unless you add `--strict`. Each message names the file and line.
+
+It checks that:
+- artifact frontmatter is complete, and each ID is unique and matches its file name;
+- every status change in the ledger's Status history is legal and ends at the artifact's current status;
+- only a person sets approved or done, with `approved_by` and `approved_on` filled in;
+- each pinned upstream revision matches, and a mismatch is reported as stale;
+- staleness spreads to downstream planning artifacts;
+- every artifact has a summary for downstream and a handoff block at the end;
+- each story's read list has at most 8 entries;
+- no story goes to a third build round after two fix verdicts unless a person recorded a takeover;
+- every lane override names the person who made it;
+- the ledger's artifact table agrees with the files.
+
+The ledger needs a Status history table for these checks. Its template is `templates/ledger.md`. Two example projects sit in `examples/ledger-check/`, one that passes and one that fails. To run the tests:
+
+```
+python3 skills/switchyard/scripts/test_ledger_check.py
+```
+
+## Credit
+
+Switchyard borrows its structure from the [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD): role-based skills that hand written artifacts to each other, a fast route for small changes and a deeper route for large ones, and builds that stop short of done. Every word here is original, and none of BMad's text or code is included. If you want the original, use it.
+
+Switchyard is independent. It is not affiliated with or endorsed by BMad Code, LLC. BMad and BMad Method are trademarks of BMad Code, LLC.
+
+## License
+
+MIT. See the repository license.
