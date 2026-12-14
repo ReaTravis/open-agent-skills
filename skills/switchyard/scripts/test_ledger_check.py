@@ -98,6 +98,9 @@ def main() -> int:
             t = re.sub(r"^status: .*$", "status: stale", t, count=1, flags=re.M)
             fp.write_text(t)
         led.write_text(lt)
+        # wiki pages that cite the stale artifacts are marked stale too
+        for wp in (p / ".switchyard" / "wiki" / "pages").glob("*.md"):
+            wp.write_text(wp.read_text().replace("status: current", "status: stale", 1))
     with tempfile.TemporaryDirectory() as tmp:
         proj = Path(tmp) / "p"
         shutil.copytree(GOOD, proj)

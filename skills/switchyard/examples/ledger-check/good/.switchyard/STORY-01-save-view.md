@@ -21,7 +21,7 @@ none
 
 ## Read list (eight entries or fewer)
 1. SPEC-saved-views section R-01
-2. DESIGN-saved-views section D-01, Interfaces
+2. wiki:saved-views-storage
 3. UX-saved-views section M-01
 4. src/views/store.ts
 

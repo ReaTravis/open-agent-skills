@@ -16,6 +16,7 @@ A repository exists and the person wants Switchyard in it. Nothing upstream is r
 3. Mark anything you could not verify as [confirm: person].
 4. Cap the file at 120 lines. If it is longer, move detail into a linked file and keep one line here.
 5. When invoked to trim, remove lines no skill has used, and ask before removing a hard rule.
+6. If the wiki exists, file the verified commands and hard rules into a short wiki page so context packs can point to it.
 
 ## Checkpoint
 Show the file and the [confirm] items. The person approves or edits.

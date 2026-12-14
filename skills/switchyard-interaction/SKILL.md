@@ -34,6 +34,12 @@ Stop here and show the person: what changed since the last checkpoint, the decis
 - override: they state the decision. Record it as "overridden by <name>" in the handoff block and continue from it.
 - take over: they edit the artifact or do the step by hand. Re-run the entry gate on their version, then continue.
 
+## Context
+If the wiki exists, read its index and take a context pack of at most 8 wiki pages for this phase before opening full artifacts.
+
+## File into the wiki
+If the wiki exists, file this artifact with the switchyard-wiki skill when it reaches the checkpoint, and again after approval. Read the wiki index first and update an existing page instead of adding a duplicate.
+
 ## Check the ledger
 Before you finish, run the ledger check from the project root:
 

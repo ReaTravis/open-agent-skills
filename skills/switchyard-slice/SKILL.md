@@ -18,7 +18,7 @@ A story is one capability a person can see working. It is sized so one fresh bui
 3. Write each story from `templates/story.md` with:
    - Covers: the requirement and check IDs it must satisfy.
    - After: stories it depends on.
-   - Read list: at most eight entries, each an artifact ID with section anchors or a file path. This is the only context the builder loads by default.
+   - Read list: at most eight entries, each a wiki page, an artifact ID with section anchors, or a file path. Prefer wiki pages, written as wiki:page-id. This is the only context the builder loads by default.
    - Done when: the checks a reviewer will run.
    - Out of scope for this story.
 4. Check coverage. Every requirement check appears in exactly one story, or the gap is stated.
@@ -37,6 +37,12 @@ Stop here and show the person: what changed since the last checkpoint, the decis
 - steer: they comment, you revise, `rev` goes up by one, and you stop at the checkpoint again.
 - override: they state the decision. Record it as "overridden by <name>" in the handoff block and continue from it.
 - take over: they edit the artifact or do the step by hand. Re-run the entry gate on their version, then continue.
+
+## Context
+If the wiki exists, read its index and take a context pack of at most 8 wiki pages for this phase before opening full artifacts.
+
+## File into the wiki
+If the wiki exists, file this artifact with the switchyard-wiki skill when it reaches the checkpoint, and again after approval. Read the wiki index first and update an existing page instead of adding a duplicate.
 
 ## Check the ledger
 Before you finish, run the ledger check from the project root:

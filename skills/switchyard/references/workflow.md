@@ -1,6 +1,6 @@
 # Switchyard
 
-A workflow of twelve small skills for planned AI-assisted software work. Each skill owns one role, reads one written artifact, writes the next one, and stops at a human checkpoint where a person can steer, check, override or take over. Review can send work back to the earliest layer that was wrong. A light lane handles small changes and a full lane handles large ones.
+A workflow of small skills for planned AI-assisted software work. Each skill owns one role, reads one written artifact, writes the next one, and stops at a human checkpoint where a person can steer, check, override or take over. Review can send work back to the earliest layer that was wrong. A light lane handles small changes and a full lane handles large ones.
 
 Everything is plain Markdown in the Agent Skills format, so Claude Code, Cursor and other agents that load SKILL.md files can use it.
 
@@ -59,6 +59,8 @@ Rounded boxes are human checkpoints. Nothing moves past one until a person sets 
 | [switchyard-review](../../switchyard-review) | Reviewer: verdict and routing | review report |
 | [switchyard-replan](../../switchyard-replan) | Goes back to the right layer | replan note |
 | [switchyard-retro](../../switchyard-retro) | Closes an epic and edits the context | retro |
+| [switchyard-wiki](../../switchyard-wiki) | Keeps a small wiki of linked pages with an index and a log, files artifacts after each phase, and gives each agent a context pack | wiki pages |
+| [switchyard-project](../../switchyard-project) | Kickoff template. Scaffolds the project folder and lays out the working rhythm for any project | ledger, context, wiki seed |
 
 ## Light lane or full lane
 
@@ -91,11 +93,12 @@ Every checkpoint offers four moves.
 - **Read lists keep sessions small.** Each story names at most eight things to read. Opening anything else is logged as a context escape.
 - **One independent review per diff.** The builder verifies its own work with real command output. The reviewer inspects the diff range once, and later rounds rerun every covered check and apply the defect and risk lenses only to new ranges.
 - **Loops have a budget.** Two fix rounds, then a person takes over. Replans that reach the brief or spec need a checkpoint.
+- **A wiki holds the memory in small pieces.** Short linked pages with an index and a log let each agent read a few pages instead of whole documents. Story read lists can name wiki pages.
 - **Stale propagates down.** When an upstream artifact changes, everything pinned to the old revision is marked stale and revalidated by diff.
 
 ## Install
 
-Copy all twelve skill folders together. They route between each other, so a partial install will stall.
+Copy every switchyard skill folder together. They route between each other, so a partial install will stall.
 
 ```
 # Claude Code, for one project
@@ -138,9 +141,31 @@ The ledger needs a Status history table for these checks. Its template is `templ
 python3 skills/switchyard/scripts/test_ledger_check.py
 ```
 
+## Agent team
+
+Seven agents, one per role, live in the agents folder, with a Claude Code set and a Cursor set. The main session running the front door coordinates them. See [agents/README.md](../agents/README.md) for tools, limits and install steps.
+
+## Project kickoff
+
+[switchyard-project](../../switchyard-project) sets up the project folder with a ledger, context and wiki seed, asks up to five kickoff questions, and lays out the working rhythm.
+
+## Wiki checks
+
+The wiki checker in the scripts folder checks the wiki: the index matches the pages, links resolve, pages stay within 60 lines, pages citing stale or outdated artifacts are marked stale, and it warns about orphan and duplicate pages. The ledger check runs it too when a wiki exists, and checks that every wiki page named in a read list exists. Run the wiki tests with:
+
+```
+python3 skills/switchyard/scripts/test_wiki_check.py
+```
+
+## Self-improvement
+
+[self-improvement.md](self-improvement.md) describes how the workflow and each agent improve from evidence, and what a person approves.
+
 ## Credit
 
 Switchyard borrows its structure from the [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD): role-based skills that hand written artifacts to each other, a fast route for small changes and a deeper route for large ones, and builds that stop short of done. Every word here is original, and none of BMad's text or code is included. If you want the original, use it.
+
+The wiki follows the LLM wiki idea described by Andrej Karpathy in [LLM Knowledge Bases](https://x.com/karpathy/status/2039805659525644595) (April 2, 2026) and the [LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (April 4, 2026): an LLM compiles sources into a maintained Markdown wiki with an index and a log, and lints it.
 
 Switchyard is independent. It is not affiliated with or endorsed by BMad Code, LLC. BMad and BMad Method are trademarks of BMad Code, LLC.
 

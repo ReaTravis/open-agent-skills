@@ -20,7 +20,9 @@ R-01/a, R-01/b, C-02
 STORY-<nn>-<slug> | none
 
 ## Read list (eight entries or fewer)
-1. DESIGN-<slug> section D-01, Interfaces
+Prefer wiki:<page-id> entries. Name an artifact section or file only when no page covers it.
+
+1. wiki:<page-id>
 2. UX-<slug> section M-02
 3. src/path/to/file.ts
 

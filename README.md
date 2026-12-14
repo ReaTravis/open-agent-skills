@@ -34,7 +34,7 @@ Paths differ between agents and versions, so check your agent's documentation if
 
 ## Switchyard workflow
 
-[Switchyard](skills/switchyard/references/workflow.md) is twelve skills that work as one graph. Install all twelve together, because they route between each other.
+[Switchyard](skills/switchyard/references/workflow.md) is a set of skills that work as one graph. Install every switchyard skill folder together, because they route between each other.
 
 | Skill | What it does |
 |---|---|
@@ -50,8 +50,10 @@ Paths differ between agents and versions, so check your agent's documentation if
 | [switchyard-review](skills/switchyard-review) | Reviewer. Returns a verdict that sends work forward or back to the layer where the problem started. |
 | [switchyard-replan](skills/switchyard-replan) | Routes work back to the earliest layer that is wrong and marks downstream artifacts stale. |
 | [switchyard-retro](skills/switchyard-retro) | Closes a finished epic and proposes edits to the project context. |
+| [switchyard-wiki](skills/switchyard-wiki) | Keeps a small wiki of linked pages with an index and a log, files artifacts after each phase, and gives each agent a context pack of only the pages it needs. |
+| [switchyard-project](skills/switchyard-project) | Kickoff template for working through any project with Switchyard. Scaffolds the project folder with a ledger, context and wiki seed. |
 
-To copy all twelve into Claude Code for one project:
+To copy every Switchyard skill into Claude Code for one project:
 
 ```
 cp -r skills/switchyard* .claude/skills/
@@ -89,6 +91,15 @@ python3 skills/switchyard/scripts/test_ledger_check.py
 ```
 
 The first command exits with 1 when it finds an error and names the file and line. The second runs its tests against the example projects in `skills/switchyard/examples/ledger-check/`. Both need only Python 3.
+
+To check a project's wiki on its own:
+
+```
+python3 skills/switchyard/scripts/wiki_check.py path/to/project
+python3 skills/switchyard/scripts/test_wiki_check.py
+```
+
+The Switchyard agent team is in the agents folder under the switchyard skill, with install steps in its README. How the workflow and each agent improve over time is described in [self-improvement.md](skills/switchyard/references/self-improvement.md).
 
 ## How the skills get better
 

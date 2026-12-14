@@ -38,6 +38,9 @@ Checks:
      answers unless a person overrode it.
  12. The ledger's artifact table agrees with the files (status, rev, type),
      every file has a row, and every row has a file.
+ 13. Every "wiki:<page-id>" entry in a read list names a page that exists.
+When .switchyard/wiki/ exists, ledger_check.py also runs wiki_check.py on it
+and fails if the wiki has errors.
 
 Needs only the Python standard library (Python 3.8 or later).
 """
@@ -172,7 +175,7 @@ class Artifact:
 def load_artifacts(sdir: Path, root: Path, rep: Report):
     arts = {}
     skip = {"ledger.md", "context.md"}
-    for path in sorted(sdir.rglob("*.md")):
+    for path in sorted(p for p in sdir.rglob("*.md") if "wiki" not in p.relative_to(sdir).parts[:-1]):
         if path.name in skip:
             continue
         rel = str(path.relative_to(root))
@@ -352,6 +355,15 @@ def check_read_lists(arts, rep) -> None:
                     rep.error(a.rel, idx + 1, "read list has %d entries, the limit is %d" % (n, READ_LIST_MAX))
                 if n == 0:
                     rep.warn(a.rel, idx + 1, "read list is empty")
+                for i, t in body:
+                    m = re.match(r"^\s*(?:\d+[.)]|[-*+])\s+wiki:([A-Za-z0-9_\-]+)", t)
+                    if not m:
+                        continue
+                    wdir = Path(a.path).parent / "wiki"
+                    if not wdir.is_dir():
+                        rep.error(a.rel, i + 1, "read list names wiki:%s but the project has no .switchyard/wiki/" % m.group(1))
+                    elif not (wdir / "pages" / (m.group(1) + ".md")).is_file():
+                        rep.error(a.rel, i + 1, "read list names wiki:%s, which has no page" % m.group(1))
         if a.type == "story" and not found:
             rep.error(a.rel, 1, "story has no '## Read list' section")
 
@@ -531,6 +543,13 @@ def main(argv=None) -> int:
         print("%-5s %s: %s" % (level, loc, msg))
     errors, warns = rep.counts()
     print("%d artifact(s) checked, %d error(s), %d warning(s)" % (len(arts), errors, warns))
+    if (sdir / "wiki").is_dir():
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import wiki_check
+        wargs = [str(root)] + (["--strict"] if args.strict else [])
+        print("--- wiki")
+        if wiki_check.main(wargs) == 1:
+            return 1
     if errors or (args.strict and warns):
         return 1
     return 0

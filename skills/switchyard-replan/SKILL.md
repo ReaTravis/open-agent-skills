@@ -36,6 +36,9 @@ Stop here and show the person: what changed since the last checkpoint, the decis
 - override: they state the decision. Record it as "overridden by <name>" in the handoff block and continue from it.
 - take over: they edit the artifact or do the step by hand. Re-run the entry gate on their version, then continue.
 
+## Wiki
+If the wiki exists, mark wiki pages that cite a stale artifact as stale, then file the replan note with the switchyard-wiki skill.
+
 ## Check the ledger
 Before you finish, run the ledger check from the project root:
 

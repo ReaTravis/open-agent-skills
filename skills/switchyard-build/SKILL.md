@@ -11,7 +11,7 @@ One goal per session, in a fresh chat. The builder never marks anything done.
 - The story or change card is `approved`, and every upstream artifact it cites is not `stale` and still at the revision the story pins.
 - Each dependency is `done`, or `built` with an accept verdict from review. The person can mark it done later.
 - If the item came back from review, read the review report's finding list first. Fix only those findings and anything they force.
-- Load `.switchyard/context.md` and the item's read list. Nothing else by default. If the context file is missing, continue and say so in the report.
+- Load `.switchyard/context.md` and the item's read list. Nothing else by default. A wiki:page-id entry means that page under `.switchyard/wiki/pages/`. If that page is stale, check the artifact it cites. If the context file is missing, continue and say so in the report.
 
 ## Steps
 1. Restate the goal and the checks you must satisfy in three lines. If you cannot, stop and ask.
@@ -28,6 +28,12 @@ One goal per session, in a fresh chat. The builder never marks anything done.
 - You may not edit the spec, design or interaction artifacts. Propose the change in the report and use replan.
 - You do not run an independent review of your own work. That belongs to `switchyard-review`, so the same diff is not reviewed twice.
 - You never spawn another builder.
+
+## Context
+If the wiki exists, read its index and take a context pack of at most 8 wiki pages for this phase before opening full artifacts.
+
+## File into the wiki
+If the wiki exists, file this artifact with the switchyard-wiki skill when it reaches the checkpoint, and again after approval. Read the wiki index first and update an existing page instead of adding a duplicate.
 
 ## Check the ledger
 Before you finish, run the ledger check from the project root:

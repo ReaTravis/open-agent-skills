@@ -10,6 +10,8 @@ Switchyard is a graph of small skills that pass written artifacts to each other.
 ## Before you start
 1. Look for `.switchyard/ledger.md` in the project root. If it is missing, create it from `templates/ledger.md`.
 2. If `.switchyard/context.md` is missing, offer `switchyard-context` once. A person can decline.
+3. If `.switchyard/wiki/` is missing, offer to seed it with `switchyard-wiki`. A person can decline.
+4. If `.switchyard/` itself is missing and the person is starting a project, offer `switchyard-project`.
 
 ## Triage a new request
 Answer these six questions from the request and a quick look at the code. Write each answer in one line.
@@ -44,6 +46,8 @@ Read the ledger and name the first match from this list. Say why in one line.
 - Revision mode: every owner skill can revise its artifact in place when replan routes to it. IDs never change, and removed items keep their ID marked removed.
 - No self-delegation. A skill may fan out to helper agents one level deep, and only `switchyard-review` does so by default. A helper never starts another helper.
 - When a step needs a human judgment, ask one specific question with a recommended answer. Skip questions the repository can answer.
+- Wiki: when the wiki exists, read its index before creating an artifact or page, so work already done is not repeated. After a phase finishes, file the artifact into the wiki with the wiki skill. When an agent or a fresh session starts a phase, give it a context pack of at most 8 wiki pages.
+- Team: when the Switchyard agents are installed, delegate each phase to the matching agent (analyst, product, architect, interaction designer, planner, builder, reviewer). Delegation is one level deep. Otherwise run each skill in this session. Checkpoints always come back to the person.
 
 ## Check the ledger
 Before you finish, run the ledger check from the project root. The path is relative to the repository that holds the skills. From an installed copy, use the switchyard skill folder:
