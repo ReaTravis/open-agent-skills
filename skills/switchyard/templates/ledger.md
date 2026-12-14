@@ -15,7 +15,7 @@ One row per artifact file. Status, Rev and Approved by must match the artifact's
 
 | ID | Type | Status | Rev | Upstream | Approved by |
 |---|---|---|---|---|---|
-| | brief / spec / design / interaction / story / change / build / review / retro / replan | draft / awaiting-approval / approved / stale / built / done | 1 | ID@rev | |
+| | brief / spec / design / interaction / story / change / build / review / retro / replan / waves / gate / track-result | draft / awaiting-approval / approved / stale / built / done | 1 | ID@rev | |
 
 ## Status history
 One row per status change, in order, starting from `new`. By is the skill name (it starts with `switchyard`) or the person's name. Only a person may set `approved` or `done`.
@@ -23,6 +23,12 @@ Add a row `<date> | <ID> | <status> | takeover | <person>` when a person takes o
 
 | Date | Artifact | From | To | By |
 |---|---|---|---|---|
+
+## Out-of-pack reads
+One row each time a builder opens something outside its story's read list or its track's context pack. Track is the wave and track, such as W2A, or the story ID for work outside waves.
+
+| Date | Track | Opened | Why |
+|---|---|---|---|
 
 ## Notes
 Dated one-liners: overrides, escalations, reasons a row went stale.

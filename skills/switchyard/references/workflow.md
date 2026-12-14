@@ -29,10 +29,17 @@ flowchart TD
     SL --> H4(["person approves queue"])
   end
 
-  H4 --> BU["build one story or card"]
+  H4 --> WV["waves<br/>group stories into tracks"]
+  WV --> H4B(["person approves wave plan"])
+  H4B --> BU["build one story or card<br/>in its track's worktree"]
   BU --> RV["review<br/>quick or full"]
   RV --> V{"verdict"}
   V -->|"accept"| H5(["person marks done"])
+  GT["wave gate<br/>integration owner merges,<br/>tests, files learnings"]
+  H5 -->|"work in tracks:<br/>every track in the wave<br/>built and reviewed"| TR["track result<br/>compressed return"]
+  TR --> GT
+  GT --> HG(["person approves gate"])
+  HG -->|"replan next wave"| WV
   H5 -->|"epic complete"| RT["retro"]
   RT --> CX["context.md updated"]
   V -->|"fix, 2 rounds at most"| BU
@@ -54,6 +61,7 @@ Rounded boxes are human checkpoints. Nothing moves past one until a person sets 
 | [switchyard-architecture](../../switchyard-architecture) | Architect: decision records, interfaces, test levels | design |
 | [switchyard-interaction](../../switchyard-interaction) | Interaction designer: states, flows, copy | interaction |
 | [switchyard-slice](../../switchyard-slice) | Planner: stories with short read lists | stories |
+| [switchyard-waves](../../switchyard-waves) | Planner: groups approved stories into waves and parallel tracks, each with its own files and context pack, and runs the wave gates | wave plan, gate records |
 | [switchyard-change-card](../../switchyard-change-card) | Light lane: half-page change card | change card |
 | [switchyard-build](../../switchyard-build) | Builder: one story per fresh session | build report |
 | [switchyard-review](../../switchyard-review) | Reviewer: verdict and routing | review report |
@@ -94,6 +102,7 @@ Every checkpoint offers four moves.
 - **One independent review per diff.** The builder verifies its own work with real command output. The reviewer inspects the diff range once, and later rounds rerun every covered check and apply the defect and risk lenses only to new ranges.
 - **Loops have a budget.** Two fix rounds, then a person takes over. Replans that reach the brief or spec need a checkpoint.
 - **A wiki holds the memory in small pieces.** Short linked pages with an index and a log let each agent read a few pages instead of whole documents. Story read lists can name wiki pages.
+- **Waves and tracks keep parallel work small.** A wave is one round of work, and its tracks are the parts that run side by side. Tracks are not the light and full lanes. Wave 1 pins the shared contracts. Two tracks in one wave never own the same files, and each works in its own git worktree. Each track gets a context pack of at most eight entries with a budget, and returns a short track result instead of its transcript. At the end of a wave the integration owner merges the tracks in a stated order, runs the tests and the integration check, and files what was learned into the wiki. A person approves the gate before the next wave builds, and the next wave is then planned from the updated state.
 - **Stale propagates down.** When an upstream artifact changes, everything pinned to the old revision is marked stale and revalidated by diff.
 
 ## Install

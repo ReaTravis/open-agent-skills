@@ -10,6 +10,10 @@ upstream: []
 
 ## Numbers from the ledger
 | Story | Review rounds | Context escapes | Replans |
+
+## Out-of-pack rate by wave
+| Wave | Tracks built | Out-of-pack reads | Rate |
+|---|---|---|---|
 |---|---|---|---|
 
 ## Patterns

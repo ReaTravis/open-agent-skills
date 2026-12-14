@@ -21,6 +21,12 @@
 | REVIEW-STORY-01-save-view-r2 | review | awaiting-approval | 1 | BUILD-STORY-01-save-view-r2@1 |  |
 | CHG-row-count | change | built | 1 |  |  |
 | BUILD-CHG-row-count-r1 | build | built | 1 | CHG-row-count@1 |  |
+| WAVES-saved-views | waves | approved | 2 | SPEC-saved-views@1 | Travis |
+| RESULT-W1A | track-result | built | 1 | WAVES-saved-views@2 |  |
+| RESULT-W1B | track-result | built | 1 | WAVES-saved-views@2 |  |
+| RESULT-W2A | track-result | built | 1 | WAVES-saved-views@2 |  |
+| RESULT-W2B | track-result | built | 1 | WAVES-saved-views@2 |  |
+| GATE-W1-saved-views | gate | approved | 1 | WAVES-saved-views@2 | Travis |
 
 ## Status history
 | Date | Artifact | From | To | By |
@@ -53,6 +59,23 @@
 | 2026-12-13 | CHG-row-count | awaiting-approval | approved | Travis |
 | 2026-12-13 | CHG-row-count | approved | built | switchyard-build |
 | 2026-12-13 | BUILD-CHG-row-count-r1 | new | built | switchyard-build |
+| 2026-12-14 | WAVES-saved-views | new | draft | switchyard-waves |
+| 2026-12-14 | WAVES-saved-views | draft | awaiting-approval | switchyard-waves |
+| 2026-12-14 | WAVES-saved-views | awaiting-approval | approved | Travis |
+| 2026-12-14 | RESULT-W1A | new | built | switchyard-build |
+| 2026-12-14 | RESULT-W1B | new | built | switchyard-build |
+| 2026-12-14 | GATE-W1-saved-views | new | draft | switchyard-waves |
+| 2026-12-14 | GATE-W1-saved-views | draft | awaiting-approval | switchyard-waves |
+| 2026-12-14 | GATE-W1-saved-views | awaiting-approval | approved | Travis |
+| 2026-12-14 | RESULT-W2A | new | built | switchyard-build |
+| 2026-12-14 | RESULT-W2B | new | built | switchyard-build |
 
 ## Notes
 - 2026-12-14 export-csv moved to the full lane by Travis because it touches billing.
+
+## Out-of-pack reads
+One row each time a builder opens something outside its story's read list or its track's context pack. Track is the wave and track, or the story ID for work outside waves.
+
+| Date | Track | Opened | Why |
+|---|---|---|---|
+| 2026-12-14 | W2A | src/views/list/ | wanted to see how the list reads a view |

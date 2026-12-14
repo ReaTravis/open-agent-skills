@@ -19,6 +19,7 @@ flowchart TD
 
 1. The retro reads the ledger, the review findings, the replan notes, and the wiki log.
 2. It counts review rounds, replans, light-lane escalations and context escapes, and looks for repeats.
+   With waves, it also reads the out-of-pack rate per wave and the wave gate records. A rising out-of-pack rate points to slicing: tracks too broad, packs missing a page, or a contract that wave 1 did not pin. Merge conflicts at a gate point to ownership in the wave plan.
 3. It proposes one edit per pattern, each citing its evidence and naming the file it changes.
 4. The person approves or declines each edit separately. Only approved edits are applied.
 5. The result goes into `.switchyard/LESSONS.md`, in the format of the skill-improvement-loop lessons template, so a later retro does not propose an edit that was already rejected without new evidence.
@@ -60,6 +61,7 @@ These stay fixed unless a person changes them directly:
 - Delegation goes one level deep, and only the reviewer starts helpers.
 - The fix-round limit of two before a person takes over.
 - Every lane override records who made it.
-- Read lists hold at most eight entries, and wiki pages stay within their size limits.
+- Read lists and track context packs hold at most eight entries, and wiki pages stay within their size limits.
+- Two tracks in one wave never own the same files, and a person approves every wave gate.
 
 The skill-improvement-loop skill already marks any edit that loosens a safety or approval rule as needing human sign-off. For these guardrails, the loop does not propose edits at all. It reports the observation and leaves the decision to the person.

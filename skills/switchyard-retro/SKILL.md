@@ -13,7 +13,8 @@ A retro is useful when it changes a file. This one ends with edits to the projec
 
 ## Steps
 1. Count, from the ledger: review rounds per story, replans, light-lane escalations, context escapes, and stories whose read list changed.
-2. Find patterns. A finding with the same origin layer three times is a pattern. Group findings by the role that wrote the artifact at that origin layer, so a repeated flaw can be traced to one role's skill. A story with many context escapes is also a pattern.
+   When the project uses waves, also count the out-of-pack rate per wave: rows in the Out-of-pack reads table divided by tracks built in that wave. A rising rate, or one track with several rows, is evidence that the slicing or the pack was wrong.
+2. Find patterns. A finding with the same origin layer three times is a pattern. Group findings by the role that wrote the artifact at that origin layer, so a repeated flaw can be traced to one role's skill. A story with many context escapes is also a pattern. So is a wave whose out-of-pack rate is above one read per track, or higher than the wave before it.
 3. For each pattern, propose one change: a line in `.switchyard/context.md` (hard rule or known trap), a spec or story template tweak, or a triage question that would have caught it. Cite the evidence. When a pattern belongs to one role, propose it as a candidate for that role's skill and point to the self-improvement notes in the switchyard skill's references.
 4. Draft the retro from `templates/retro.md` in one page.
 5. List what was left undone and who owns it.

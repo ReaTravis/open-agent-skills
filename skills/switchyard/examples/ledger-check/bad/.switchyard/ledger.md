@@ -23,6 +23,11 @@
 | BUILD-CHG-row-count-r1 | build | built | 1 | CHG-row-count@1 |  |
 | BUILD-STORY-01-save-view-r3 | build | built | 1 | STORY-01-save-view@1 |  |
 | REVIEW-STORY-01-save-view-r3 | review | awaiting-approval | 1 | BUILD-STORY-01-save-view-r3@1 |  |
+| WAVES-saved-views | waves | approved | 2 | SPEC-saved-views@2 | Travis |
+| RESULT-W1A | track-result | built | 1 | WAVES-saved-views@2 |  |
+| RESULT-W1B | track-result | built | 1 | WAVES-saved-views@2 |  |
+| RESULT-W2B | track-result | built | 1 | WAVES-saved-views@2 |  |
+| GATE-W1-saved-views | gate | awaiting-approval | 1 | WAVES-saved-views@2 |  |
 
 ## Status history
 | Date | Artifact | From | To | By |
@@ -58,6 +63,14 @@
 | 2026-12-14 | BUILD-STORY-01-save-view-r3 | new | built | switchyard-build |
 | 2026-12-14 | REVIEW-STORY-01-save-view-r3 | new | draft | switchyard-review |
 | 2026-12-14 | REVIEW-STORY-01-save-view-r3 | draft | awaiting-approval | switchyard-review |
+| 2026-12-14 | WAVES-saved-views | new | draft | switchyard-waves |
+| 2026-12-14 | WAVES-saved-views | draft | awaiting-approval | switchyard-waves |
+| 2026-12-14 | WAVES-saved-views | awaiting-approval | approved | Travis |
+| 2026-12-14 | RESULT-W1A | new | built | switchyard-build |
+| 2026-12-14 | RESULT-W1B | new | built | switchyard-build |
+| 2026-12-14 | GATE-W1-saved-views | new | draft | switchyard-waves |
+| 2026-12-14 | GATE-W1-saved-views | draft | awaiting-approval | switchyard-waves |
+| 2026-12-14 | RESULT-W2B | new | built | switchyard-build |
 
 ## Notes
 - 2026-12-14 export-csv moved to the full lane by Travis because it touches billing.

@@ -8,9 +8,14 @@ Seven agents, one per role. Each one loads its Switchyard skill, reads a small c
 | switchyard-product | switchyard-spec | spec, ledger, wiki |
 | switchyard-architect | switchyard-architecture | design, ledger, wiki |
 | switchyard-interaction-designer | switchyard-interaction | interaction, ledger, wiki |
-| switchyard-planner | switchyard-slice | stories, ledger, wiki |
-| switchyard-builder | switchyard-build | code, tests, build report, ledger |
+| switchyard-planner | switchyard-slice, switchyard-waves | stories, wave plan, ledger, wiki |
+| switchyard-builder | switchyard-build | code, tests, build report, track result, ledger |
 | switchyard-reviewer | switchyard-review | review report, ledger |
+
+## Waves, tracks and integration
+When work runs in waves, each track is built by one builder in its own git worktree, with only that track's context pack. The builder returns a short track result.
+
+The integration owner is named in the wave plan for each wave. By default it is the person who approves the checkpoints. That person may name the main session, which coordinates the team, to do the merging and checks, but the gate approval stays with a person. Integration is where bugs hide when parallel tracks come back together, so it always has one named owner. It is not a separate agent.
 
 ## Least privilege
 - Claude Code: each file lists its tools in `tools`. No agent except the reviewer gets the `Agent` tool, and the reviewer may use it only for helper reviewers one level deep. The planner and reviewer have no instruction to edit source code, and their files say so. Claude Code's tool list cannot limit writes to one folder, so that part is a written rule, not an enforced one. Only the builder edits source code.

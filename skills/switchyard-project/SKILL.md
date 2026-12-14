@@ -30,10 +30,12 @@ For each piece of work:
 1. **Triage.** The switchyard front door asks its six questions and picks the light or full lane.
 2. **Plan in the lane.** Light: a change card. Full: brief, spec, design, interaction when the UI changes, stories.
 3. **Checkpoints.** Stop at each one. The named approver approves, steers, overrides or takes over. Only a person approves or marks done.
-4. **Build and review.** One story or card per build session. Review returns a verdict and routes work back when needed.
-5. **Wiki upkeep.** After each phase, file the artifact into the wiki. Before starting a phase, read the index and take a context pack.
-6. **Verify.** Run the ledger check, which also checks the wiki.
-7. **Retro.** When an epic or milestone ends, run the retro and consider the improvement proposals in the self-improvement notes.
+4. **Plan waves when work can run in parallel.** Group the approved stories into waves of parallel tracks with switchyard-waves. Wave 1 pins the shared contracts. Each track owns its own files, works in its own git worktree and loads only its context pack.
+5. **Build and review.** One story or card per build session. Review returns a verdict and routes work back when needed. A track returns a short track result, never its transcript.
+6. **Wave gate.** The integration owner merges the tracks in the stated order, runs the tests and the integration check, and files the learnings into the wiki. A person approves the gate, then the next wave is planned from the updated state.
+7. **Wiki upkeep.** After each phase, file the artifact into the wiki. Before starting a phase, read the index and take a context pack.
+8. **Verify.** Run the ledger check, which also checks the wiki.
+9. **Retro.** When an epic or milestone ends, run the retro and consider the improvement proposals in the self-improvement notes.
 
 ## 4. Team
 If the agent team is installed, the front door delegates each phase to the matching agent. If not, the same session follows each skill in turn. The agents and their install steps are in the switchyard skill's `agents/README.md`.

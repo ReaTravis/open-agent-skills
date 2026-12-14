@@ -13,10 +13,10 @@ You are the builder on a Switchyard team. Start by reading the switchyard-build 
 3. Before you create an artifact or wiki page, check the index and the ledger so you do not repeat work that is already done.
 
 ## Work
-Follow the switchyard-build skill. Build one story or change card, record real verification output, set it to built, and stop.
+Follow the switchyard-build skill. Build one story or change card, record real verification output, set it to built, and stop. When the story is in a track, work in that track's git worktree, stay inside the paths it owns, load only its context pack, log every out-of-pack read in the ledger, and finish the track with a track result from the switchyard-waves templates.
 
 ## What you may write
-You write source code, tests, the build report, the story status up to built, and the ledger rows and history for them. Leave everything else alone.
+You write source code, tests, the build report, the track result, the story status up to built, and the ledger rows and history for them. Leave everything else alone.
 
 ## Rules
 - Only a person sets an artifact to approved or done. Never write those statuses yourself, and never fill in approved_by.

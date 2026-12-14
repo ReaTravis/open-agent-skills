@@ -87,10 +87,10 @@ def main() -> int:
         edit(p, ".switchyard/SPEC-saved-views.md", "rev: 1", "rev: 2")
         led = p / ".switchyard" / "ledger.md"
         lt = led.read_text().replace("| SPEC-saved-views | spec | approved | 1 |", "| SPEC-saved-views | spec | approved | 2 |")
-        for f, was in (("DESIGN-saved-views", "approved"), ("UX-saved-views", "approved"), ("STORY-01-save-view", "done")):
+        for f, was in (("DESIGN-saved-views", "approved"), ("UX-saved-views", "approved"), ("STORY-01-save-view", "done"), ("WAVES-saved-views", "approved"), ("GATE-W1-saved-views", "approved"), ("RESULT-W1A", "built"), ("RESULT-W1B", "built"), ("RESULT-W2A", "built"), ("RESULT-W2B", "built")):
             lt = lt.replace(f"| {f} | ", f"| {f} | ", 1)
             import re as _re
-            lt = _re.sub(rf"^\| {f} \| (\w+) \| {was} \|", rf"| {f} | \1 | stale |", lt, flags=_re.M)
+            lt = _re.sub(rf"^\| {f} \| ([\w-]+) \| {was} \|", rf"| {f} | \1 | stale |", lt, flags=_re.M)
             lt = lt.replace("\n## Notes", f"\n| 2026-12-15 | {f} | {was} | stale | switchyard-replan |\n\n## Notes", 1)
             fp = p / ".switchyard" / f"{f}.md"
             t = fp.read_text()
@@ -101,6 +101,11 @@ def main() -> int:
         # wiki pages that cite the stale artifacts are marked stale too
         for wp in (p / ".switchyard" / "wiki" / "pages").glob("*.md"):
             wp.write_text(wp.read_text().replace("status: current", "status: stale", 1))
+        # a stale gate must be revalidated before the next wave builds, so the
+        # every track goes back to planned for this ledger-only case
+        plan = p / ".switchyard" / "WAVES-saved-views.md"
+        pt = plan.read_text()
+        plan.write_text(pt.replace("- Status: built", "- Status: planned").replace("- Status: done", "- Status: planned"))
     with tempfile.TemporaryDirectory() as tmp:
         proj = Path(tmp) / "p"
         shutil.copytree(GOOD, proj)

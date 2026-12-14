@@ -40,7 +40,11 @@ Checks:
      every file has a row, and every row has a file.
  13. Every "wiki:<page-id>" entry in a read list names a page that exists.
 When .switchyard/wiki/ exists, ledger_check.py also runs wiki_check.py on it
-and fails if the wiki has errors.
+and fails if the wiki has errors. When a WAVES-*.md plan exists, it also runs
+waves_check.py and fails if the wave plan has errors.
+
+Wave plans (type waves) and wave gates (type gate) follow the approval path.
+Track results (type track-result) start as built, like build reports.
 
 Needs only the Python standard library (Python 3.8 or later).
 """
@@ -52,9 +56,10 @@ import sys
 from pathlib import Path
 
 TYPES = {"brief", "spec", "design", "interaction", "story", "change", "build",
-         "review", "retro", "replan"}
+         "review", "retro", "replan", "waves", "gate", "track-result"}
 STATUSES = {"draft", "awaiting-approval", "approved", "stale", "built", "done"}
 BUILDABLE = {"story", "change"}
+REPORT_LIKE = {"build", "track-result"}  # records that start as built
 REQUIRED_UPSTREAM = {
     "spec": {"brief"},
     "design": {"spec"},
@@ -215,10 +220,10 @@ def load_artifacts(sdir: Path, root: Path, rep: Report):
 
 
 def check_status_fits_type(a: Artifact, rep: Report) -> None:
-    if a.status in ("built", "done") and a.type not in BUILDABLE and not (a.type == "build" and a.status == "built"):
+    if a.status in ("built", "done") and a.type not in BUILDABLE and not (a.type in REPORT_LIKE and a.status == "built"):
         rep.error(a.rel, a.key_lines["status"], "a %s cannot be %s; only a story or change card can" % (a.type, a.status))
-    if a.type == "build" and a.status not in ("built", "stale"):
-        rep.error(a.rel, a.key_lines["status"], "a build report is built or stale, not %s" % a.status)
+    if a.type in REPORT_LIKE and a.status not in ("built", "stale"):
+        rep.error(a.rel, a.key_lines["status"], "a %s is built or stale, not %s" % ("build report" if a.type == "build" else "track result", a.status))
     if a.status in ("approved", "done"):
         for key in ("approved_by", "approved_on"):
             if key not in a.fields or blank(a.fields[key]):
@@ -268,10 +273,10 @@ def check_history(ledger_rel, rows, arts, rep):
             legal = (frm, to) in LEGAL or (to == "stale" and frm in STATUSES and frm != "stale")
             if not legal:
                 rep.error(ledger_rel, ln, "%s: %s to %s is not a legal status change" % (aid, frm, to))
-            if to in ("built", "done") and a.type not in BUILDABLE and not (a.type == "build" and to == "built"):
+            if to in ("built", "done") and a.type not in BUILDABLE and not (a.type in REPORT_LIKE and to == "built"):
                 rep.error(ledger_rel, ln, "%s: a %s cannot move to %s" % (aid, a.type, to))
-            if to == "built" and frm == "new" and a.type != "build":
-                rep.error(ledger_rel, ln, "%s: only a build report starts as built" % aid)
+            if to == "built" and frm == "new" and a.type not in REPORT_LIKE:
+                rep.error(ledger_rel, ln, "%s: only a build report or track result starts as built" % aid)
             if to == "built" and frm == "approved" and a.type not in BUILDABLE:
                 rep.error(ledger_rel, ln, "%s: only a story or change card moves from approved to built" % aid)
             if to in PERSON_ONLY:
@@ -543,6 +548,13 @@ def main(argv=None) -> int:
         print("%-5s %s: %s" % (level, loc, msg))
     errors, warns = rep.counts()
     print("%d artifact(s) checked, %d error(s), %d warning(s)" % (len(arts), errors, warns))
+    if any(sdir.glob("WAVES-*.md")):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import waves_check
+        wargs = [str(root)] + (["--strict"] if args.strict else [])
+        print("--- waves")
+        if waves_check.main(wargs) == 1:
+            return 1
     if (sdir / "wiki").is_dir():
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import wiki_check

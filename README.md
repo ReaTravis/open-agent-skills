@@ -45,6 +45,7 @@ Paths differ between agents and versions, so check your agent's documentation if
 | [switchyard-architecture](skills/switchyard-architecture) | Architect. Records technical decisions, interfaces and test levels. |
 | [switchyard-interaction](skills/switchyard-interaction) | Interaction designer. Designs states, flows and copy, including failure and recovery. |
 | [switchyard-slice](skills/switchyard-slice) | Planner. Breaks the work into ordered stories, each with a read list of at most eight entries. |
+| [switchyard-waves](skills/switchyard-waves) | Groups approved stories into waves of parallel tracks, each with its own files, worktree and small context pack, and runs the wave gates that a person approves. |
 | [switchyard-change-card](skills/switchyard-change-card) | Light lane. Writes a half-page change card for a small change. |
 | [switchyard-build](skills/switchyard-build) | Builder. Implements one story or change card and stops at built. |
 | [switchyard-review](skills/switchyard-review) | Reviewer. Returns a verdict that sends work forward or back to the layer where the problem started. |
@@ -98,6 +99,15 @@ To check a project's wiki on its own:
 python3 skills/switchyard/scripts/wiki_check.py path/to/project
 python3 skills/switchyard/scripts/test_wiki_check.py
 ```
+
+To check a project's wave plan on its own, for ownership overlap inside a wave, dependencies that point forward, pack limits, gate approvals and missing track results:
+
+```
+python3 skills/switchyard/scripts/waves_check.py path/to/project
+python3 skills/switchyard/scripts/test_waves_check.py
+```
+
+The ledger check also runs the wave check when a wave plan exists.
 
 The Switchyard agent team is in the agents folder under the switchyard skill, with install steps in its README. How the workflow and each agent improve over time is described in [self-improvement.md](skills/switchyard/references/self-improvement.md).
 

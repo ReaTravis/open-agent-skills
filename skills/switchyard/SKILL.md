@@ -26,7 +26,7 @@ All six yes: light lane. Any no: full lane. Money, safety, regulated or contract
 
 ## Lanes
 - Light: `switchyard-change-card`, `switchyard-build`, `switchyard-review` (quick depth), the person marks done.
-- Full: `switchyard-brief`, `switchyard-spec`, `switchyard-architecture`, `switchyard-interaction` (only when the UI changes), `switchyard-slice`, then for each story `switchyard-build` and `switchyard-review`, then `switchyard-retro`.
+- Full: `switchyard-brief`, `switchyard-spec`, `switchyard-architecture`, `switchyard-interaction` (only when the UI changes), `switchyard-slice`, optionally `switchyard-waves` to group stories into waves and tracks, then for each story `switchyard-build` and `switchyard-review`, with a wave gate after each wave, then `switchyard-retro`.
 - Any lane can be interrupted by `switchyard-replan` when review or new information invalidates earlier work.
 
 ## Resume existing work

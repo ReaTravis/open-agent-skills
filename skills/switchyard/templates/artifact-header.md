@@ -5,7 +5,7 @@ Every artifact in `.switchyard/` starts with this frontmatter and a short summar
 ```markdown
 ---
 id: SPEC-saved-views
-type: brief | spec | design | interaction | story | change | build | review | retro | replan
+type: brief | spec | design | interaction | story | change | build | review | retro | replan | waves | gate | track-result
 status: draft | awaiting-approval | approved | stale | built | done
 rev: 1
 upstream: [BRIEF-saved-views@2]

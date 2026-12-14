@@ -24,6 +24,14 @@ One goal per session, in a fresh chat. The builder never marks anything done.
 8. If the story lists human steps, finish the code side, list what the person must still do under "Human steps remaining" in the report, and do not claim they are done.
 9. Do a self-check against each "Done when" line, then write the report from `templates/build-report.md`. Set the story to `built`.
 
+## Tracks and waves
+When the story belongs to a track in a wave plan (`WAVES-<epic>.md`):
+- Work in the track's own git worktree and branch, and change only the paths the track owns. A needed change outside them is an escalation to `switchyard-replan`.
+- Load only the track's context pack. Each read outside it is one row in the ledger's Out-of-pack reads table, with the track such as W2A.
+- Before the track starts building, the previous wave's gate must be approved by a person.
+- After the track's stories are built and reviewed, write `.switchyard/RESULT-W<wave><track>.md` from the switchyard-waves skill's `templates/track-result.md`. Return that result, never the transcript.
+- Do not merge your track. The integration owner named in the plan does that at the wave gate.
+
 ## Limits
 - You may not edit the spec, design or interaction artifacts. Propose the change in the report and use replan.
 - You do not run an independent review of your own work. That belongs to `switchyard-review`, so the same diff is not reviewed twice.
