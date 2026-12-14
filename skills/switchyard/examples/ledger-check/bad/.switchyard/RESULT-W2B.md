@@ -44,6 +44,11 @@ Baseline a1b2c3d to e4f5a6b, branch wave2-trackB
 |---|---|
 | npm test | pass |
 
+## Requirement trace
+| Requirement | Check | Evidence | Result |
+|---|---|---|---|
+| R-02/a | npm test -- list-views | src/views/list/list.test.ts:20 | pass |
+
 ## Handoff
 - Decided in conversation: none.
 - Options rejected, and why: none.

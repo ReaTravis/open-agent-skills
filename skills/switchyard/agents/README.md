@@ -17,6 +17,9 @@ When work runs in waves, each track is built by one builder in its own git workt
 
 The integration owner is named in the wave plan for each wave. By default it is the person who approves the checkpoints. That person may name the main session, which coordinates the team, to do the merging and checks, but the gate approval stays with a person. Integration is where bugs hide when parallel tracks come back together, so it always has one named owner. It is not a separate agent.
 
+## Task graphs
+Each agent lays out a small task graph inside its own context pack: plan, do, check against the requirement IDs or acceptance checks it owns, and loop back on failure. Nodes have exit conditions and loop caps. When a cap is hit, the agent escalates to a person. Nothing is built, accepted or done until every owned requirement has a passing check with evidence in the requirement trace. The builder writes the trace, the reviewer verifies it, and a person still sets done. The format is in the switchyard skill's `references/task-graphs.md`.
+
 ## Least privilege
 - Claude Code: each file lists its tools in `tools`. No agent except the reviewer gets the `Agent` tool, and the reviewer may use it only for helper reviewers one level deep. The planner and reviewer have no instruction to edit source code, and their files say so. Claude Code's tool list cannot limit writes to one folder, so that part is a written rule, not an enforced one. Only the builder edits source code.
 - Cursor: subagent files have no tool list. The only switch is `readonly`, and it blocks all file edits, including the artifacts these agents must write. So every Cursor agent is `readonly: false`, and the limits live in the instructions.

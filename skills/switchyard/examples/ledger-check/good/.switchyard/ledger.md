@@ -21,6 +21,14 @@
 | REVIEW-STORY-01-save-view-r2 | review | awaiting-approval | 1 | BUILD-STORY-01-save-view-r2@1 |  |
 | CHG-row-count | change | built | 1 |  |  |
 | BUILD-CHG-row-count-r1 | build | built | 1 | CHG-row-count@1 |  |
+| STORY-C1-view-model | story | done | 1 | SPEC-saved-views@1 | Travis |
+| STORY-C2-url-format | story | done | 1 | SPEC-saved-views@1 | Travis |
+| STORY-02-list-views | story | built | 1 | SPEC-saved-views@1 | Travis |
+| REVIEW-STORY-C1-view-model-r1 | review | awaiting-approval | 1 | BUILD-STORY-C1-view-model-r1@1, STORY-C1-view-model@1 |  |
+| REVIEW-STORY-C2-url-format-r1 | review | awaiting-approval | 1 | BUILD-STORY-C2-url-format-r1@1, STORY-C2-url-format@1 |  |
+| BUILD-STORY-C1-view-model-r1 | build | built | 1 | STORY-C1-view-model@1 |  |
+| BUILD-STORY-C2-url-format-r1 | build | built | 1 | STORY-C2-url-format@1 |  |
+| BUILD-STORY-02-list-views-r1 | build | built | 1 | STORY-02-list-views@1 |  |
 | WAVES-saved-views | waves | approved | 2 | SPEC-saved-views@1 | Travis |
 | RESULT-W1A | track-result | built | 1 | WAVES-saved-views@2 |  |
 | RESULT-W1B | track-result | built | 1 | WAVES-saved-views@2 |  |
@@ -69,6 +77,27 @@
 | 2026-12-14 | GATE-W1-saved-views | awaiting-approval | approved | Travis |
 | 2026-12-14 | RESULT-W2A | new | built | switchyard-build |
 | 2026-12-14 | RESULT-W2B | new | built | switchyard-build |
+| 2026-12-14 | STORY-C1-view-model | new | draft | switchyard-slice |
+| 2026-12-14 | STORY-C1-view-model | draft | awaiting-approval | switchyard-slice |
+| 2026-12-14 | STORY-C1-view-model | awaiting-approval | approved | Travis |
+| 2026-12-14 | STORY-C1-view-model | approved | built | switchyard-build |
+| 2026-12-14 | STORY-C1-view-model | built | done | Travis |
+| 2026-12-14 | STORY-C2-url-format | new | draft | switchyard-slice |
+| 2026-12-14 | STORY-C2-url-format | draft | awaiting-approval | switchyard-slice |
+| 2026-12-14 | STORY-C2-url-format | awaiting-approval | approved | Travis |
+| 2026-12-14 | STORY-C2-url-format | approved | built | switchyard-build |
+| 2026-12-14 | STORY-C2-url-format | built | done | Travis |
+| 2026-12-14 | STORY-02-list-views | new | draft | switchyard-slice |
+| 2026-12-14 | STORY-02-list-views | draft | awaiting-approval | switchyard-slice |
+| 2026-12-14 | STORY-02-list-views | awaiting-approval | approved | Travis |
+| 2026-12-14 | STORY-02-list-views | approved | built | switchyard-build |
+| 2026-12-14 | REVIEW-STORY-C1-view-model-r1 | new | draft | switchyard-review |
+| 2026-12-14 | REVIEW-STORY-C1-view-model-r1 | draft | awaiting-approval | switchyard-review |
+| 2026-12-14 | REVIEW-STORY-C2-url-format-r1 | new | draft | switchyard-review |
+| 2026-12-14 | REVIEW-STORY-C2-url-format-r1 | draft | awaiting-approval | switchyard-review |
+| 2026-12-14 | BUILD-STORY-C1-view-model-r1 | new | built | switchyard-build |
+| 2026-12-14 | BUILD-STORY-C2-url-format-r1 | new | built | switchyard-build |
+| 2026-12-14 | BUILD-STORY-02-list-views-r1 | new | built | switchyard-build |
 
 ## Notes
 - 2026-12-14 export-csv moved to the full lane by Travis because it touches billing.

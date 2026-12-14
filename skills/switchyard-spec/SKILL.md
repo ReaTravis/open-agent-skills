@@ -27,6 +27,9 @@ Revision mode: when `switchyard-replan` routes here, edit the artifact in place,
 ## Checkpoint (C2)
 Ask the person to read the requirement list and the constraints. Highlight the three requirements you are least sure of.
 
+## Task graph
+Lay out a small task graph for this phase: plan, do, check that every requirement has an ID and a testable acceptance check, and that every brief success check appears in the coverage map, and loop back when a check fails. Give each node an exit condition and a loop cap, and escalate to a person when a cap is hit, as described in the switchyard skill's `references/task-graphs.md`. Stay inside your context pack.
+
 ## Checkpoint protocol
 Stop here and show the person: what changed since the last checkpoint, the decisions only they can make, every assumption tagged [confirm], and the exit checklist with its result. They can:
 - approve: they set `status: approved` and fill `approved_by` and `approved_on`. You never set approved yourself.

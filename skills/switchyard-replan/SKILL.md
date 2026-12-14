@@ -29,6 +29,9 @@ Create a full-lane ledger row. The change card becomes the seed of the brief: co
 ## Checkpoint (C-replan)
 Required when any of these holds: the origin layer is the brief or spec, the loop count is three or more, or the replan discards built work. Otherwise show the note and continue unless the person objects.
 
+## Task graph
+Lay out a small task graph for this phase: plan, do, check that the origin layer is the earliest one that is wrong and that every downstream artifact is marked stale, and loop back when a check fails. Give each node an exit condition and a loop cap, and escalate to a person when a cap is hit, as described in the switchyard skill's `references/task-graphs.md`. Stay inside your context pack.
+
 ## Checkpoint protocol
 Stop here and show the person: what changed since the last checkpoint, the decisions only they can make, every assumption tagged [confirm], and the exit checklist with its result. They can:
 - approve: they set `status: approved` and fill `approved_by` and `approved_on`. You never set approved yourself.

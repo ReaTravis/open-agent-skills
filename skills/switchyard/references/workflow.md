@@ -32,8 +32,13 @@ flowchart TD
   H4 --> WV["waves<br/>group stories into tracks"]
   WV --> H4B(["person approves wave plan"])
   H4B --> BU["build one story or card<br/>in its track's worktree"]
-  BU --> RV["review<br/>quick or full"]
-  RV --> V{"verdict"}
+  BU --> TG["task graph inside the builder<br/>plan, do, check, loop back<br/>capped, then escalate"]
+  TG -->|"every owned requirement<br/>passes with evidence"| BUOK["story built"]
+  BUOK --> RV["review<br/>quick or full"]
+  TG -->|"loop cap hit"| ESC(["person takes the escalation"])
+  RV --> VT{"trace verified<br/>against evidence"}
+  VT -->|"missing, failing or<br/>no evidence"| BU
+  VT -->|"passes"| V{"verdict"}
   V -->|"accept"| H5(["person marks done"])
   GT["wave gate<br/>integration owner merges,<br/>tests, files learnings"]
   H5 -->|"work in tracks:<br/>every track in the wave<br/>built and reviewed"| TR["track result<br/>compressed return"]
@@ -103,6 +108,7 @@ Every checkpoint offers four moves.
 - **Loops have a budget.** Two fix rounds, then a person takes over. Replans that reach the brief or spec need a checkpoint.
 - **A wiki holds the memory in small pieces.** Short linked pages with an index and a log let each agent read a few pages instead of whole documents. Story read lists can name wiki pages.
 - **Waves and tracks keep parallel work small.** A wave is one round of work, and its tracks are the parts that run side by side. Tracks are not the light and full lanes. Wave 1 pins the shared contracts. Two tracks in one wave never own the same files, and each works in its own git worktree. Each track gets a context pack of at most eight entries with a budget, and returns a short track result instead of its transcript. At the end of a wave the integration owner merges the tracks in a stated order, runs the tests and the integration check, and files what was learned into the wiki. A person approves the gate before the next wave builds, and the next wave is then planned from the updated state.
+- **Task graphs inside each context.** Each role lays out a small graph in its own context pack: plan, do, check against the requirement IDs it owns, and loop back on failure. Every node has an exit condition and a loop cap, and a graph that hits its cap escalates to a person. Built, accept and done all need a requirement trace where every owned requirement is pass with evidence. The format and caps are in [task-graphs.md](task-graphs.md).
 - **Stale propagates down.** When an upstream artifact changes, everything pinned to the old revision is marked stale and revalidated by diff.
 
 ## Install

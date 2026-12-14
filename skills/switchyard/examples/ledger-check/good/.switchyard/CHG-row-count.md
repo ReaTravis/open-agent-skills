@@ -16,6 +16,9 @@ Short summary for the next skill.
 ## Intent
 Show the row count.
 
+## Checks
+- CHG/a Given a table with rows, when it loads, then the row count is shown above it.
+
 ## Handoff
 - Decided in conversation: nothing beyond the body.
 - Options rejected, and why: none.

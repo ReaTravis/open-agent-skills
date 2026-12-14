@@ -31,11 +31,12 @@ For each piece of work:
 2. **Plan in the lane.** Light: a change card. Full: brief, spec, design, interaction when the UI changes, stories.
 3. **Checkpoints.** Stop at each one. The named approver approves, steers, overrides or takes over. Only a person approves or marks done.
 4. **Plan waves when work can run in parallel.** Group the approved stories into waves of parallel tracks with switchyard-waves. Wave 1 pins the shared contracts. Each track owns its own files, works in its own git worktree and loads only its context pack.
-5. **Build and review.** One story or card per build session. Review returns a verdict and routes work back when needed. A track returns a short track result, never its transcript.
-6. **Wave gate.** The integration owner merges the tracks in the stated order, runs the tests and the integration check, and files the learnings into the wiki. A person approves the gate, then the next wave is planned from the updated state.
-7. **Wiki upkeep.** After each phase, file the artifact into the wiki. Before starting a phase, read the index and take a context pack.
-8. **Verify.** Run the ledger check, which also checks the wiki.
-9. **Retro.** When an epic or milestone ends, run the retro and consider the improvement proposals in the self-improvement notes.
+5. **Work in a task graph.** Each role lays out a small graph inside its context: plan, do, check against the requirement IDs it owns, and loop back on failure, within loop caps. Nothing is called built, accepted or done until every owned requirement has a passing check with evidence in the requirement trace.
+6. **Build and review.** One story or card per build session. Review returns a verdict and routes work back when needed. A track returns a short track result, never its transcript.
+7. **Wave gate.** The integration owner merges the tracks in the stated order, runs the tests and the integration check, and files the learnings into the wiki. A person approves the gate, then the next wave is planned from the updated state.
+8. **Wiki upkeep.** After each phase, file the artifact into the wiki. Before starting a phase, read the index and take a context pack.
+9. **Verify.** Run the ledger check, which also checks the wiki.
+10. **Retro.** When an epic or milestone ends, run the retro and consider the improvement proposals in the self-improvement notes.
 
 ## 4. Team
 If the agent team is installed, the front door delegates each phase to the matching agent. If not, the same session follows each skill in turn. The agents and their install steps are in the switchyard skill's `agents/README.md`.

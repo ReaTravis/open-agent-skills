@@ -26,6 +26,9 @@ Revision mode: when `switchyard-replan` routes here, edit the artifact in place,
 ## Checkpoint (C3)
 Ask the person to approve the decisions that are expensive to reverse. Name them. Cheap, reversible decisions can pass with a glance.
 
+## Task graph
+Lay out a small task graph for this phase: plan, do, check that every requirement ID is covered by a decision, an interface or a test level, and loop back when a check fails. Give each node an exit condition and a loop cap, and escalate to a person when a cap is hit, as described in the switchyard skill's `references/task-graphs.md`. Stay inside your context pack.
+
 ## Checkpoint protocol
 Stop here and show the person: what changed since the last checkpoint, the decisions only they can make, every assumption tagged [confirm], and the exit checklist with its result. They can:
 - approve: they set `status: approved` and fill `approved_by` and `approved_on`. You never set approved yourself.

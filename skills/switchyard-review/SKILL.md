@@ -24,6 +24,9 @@ The reviewer works from the written basis and the diff, not from the builder's r
 5. Label each finding with severity (blocker, major, minor) and its origin layer: the earliest artifact where the first wrong thing lives. Layers: code, story, design, interaction, spec, brief.
 6. Pick one verdict from the table below. Write the report from `templates/review-report.md`.
 
+## Verify the requirement trace
+Before choosing a verdict, check the build report's requirement trace. Every requirement the story or change card covers must appear with pass and evidence you can open: a test name, a command with output, a file and line, or a screenshot. Rerun the checks where you can. A missing, failing or unsupported entry rules out `accept` and goes back as `fix`, naming the requirement ID.
+
 ## Verdicts
 | Verdict | Meaning | Goes to |
 |---|---|---|

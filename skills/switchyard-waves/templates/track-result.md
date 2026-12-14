@@ -24,6 +24,21 @@ Keep this to one screen. Do not paste the transcript.
 ## Revision range
 Baseline <hash> to <hash>, branch wave<n>-track<letter>
 
+## Task graph
+Graph loop cap: 6
+
+| Node | Kind | Exit condition | Covers | Max iterations | Iterations | Next |
+|---|---|---|---|---|---|---|
+| plan | plan | the track's stories and their requirement IDs listed | none | 1 | 0 | do |
+| do | do | the stories are built in this track's worktree | <requirement IDs> | 3 | 0 | check |
+| check | check | every requirement the track owns passes with evidence | <requirement IDs> | 3 | 0 | done, do |
+| done | end | the requirement trace shows pass with evidence for every owned requirement | <requirement IDs> | 1 | 0 | none |
+
+## Requirement trace
+| Requirement | Check | Evidence | Result |
+|---|---|---|---|
+| <ID> | <test or command> | <output excerpt, file and line, or screenshot path> | pass / fail |
+
 ## Decisions
 - Decision, and where it is recorded.
 

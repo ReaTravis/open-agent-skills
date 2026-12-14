@@ -109,6 +109,15 @@ python3 skills/switchyard/scripts/test_waves_check.py
 
 The ledger check also runs the wave check when a wave plan exists.
 
+To check task graphs and requirement traces on their own, for missing exit conditions, loop caps hit without an escalation, orphan nodes, and requirements that are missing, failing or without evidence in a trace:
+
+```
+python3 skills/switchyard/scripts/graph_check.py path/to/project
+python3 skills/switchyard/scripts/test_graph_check.py
+```
+
+The ledger check always runs the graph check. How each role lays out its task graph, and why built, accept and done need a passing trace, is in [task-graphs.md](skills/switchyard/references/task-graphs.md).
+
 The Switchyard agent team is in the agents folder under the switchyard skill, with install steps in its README. How the workflow and each agent improve over time is described in [self-improvement.md](skills/switchyard/references/self-improvement.md).
 
 ## How the skills get better

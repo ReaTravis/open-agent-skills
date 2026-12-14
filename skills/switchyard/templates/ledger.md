@@ -20,6 +20,7 @@ One row per artifact file. Status, Rev and Approved by must match the artifact's
 ## Status history
 One row per status change, in order, starting from `new`. By is the skill name (it starts with `switchyard`) or the person's name. Only a person may set `approved` or `done`.
 Add a row `<date> | <ID> | <status> | takeover | <person>` when a person takes over a story after two fix verdicts. A takeover row does not change the status.
+Add a row `<date> | <ID> | <status> | escalation | <person>` when a task graph reaches its loop cap and the work goes to a person. An escalation row does not change the status.
 
 | Date | Artifact | From | To | By |
 |---|---|---|---|---|

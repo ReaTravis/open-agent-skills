@@ -43,6 +43,9 @@ When .switchyard/wiki/ exists, ledger_check.py also runs wiki_check.py on it
 and fails if the wiki has errors. When a WAVES-*.md plan exists, it also runs
 waves_check.py and fails if the wave plan has errors.
 
+ledger_check.py always runs graph_check.py, which checks task graphs and
+requirement traces, and fails if it finds errors.
+
 Wave plans (type waves) and wave gates (type gate) follow the approval path.
 Track results (type track-result) start as built, like build reports.
 
@@ -56,7 +59,7 @@ import sys
 from pathlib import Path
 
 TYPES = {"brief", "spec", "design", "interaction", "story", "change", "build",
-         "review", "retro", "replan", "waves", "gate", "track-result"}
+         "review", "retro", "replan", "waves", "gate", "track-result", "graph"}
 STATUSES = {"draft", "awaiting-approval", "approved", "stale", "built", "done"}
 BUILDABLE = {"story", "change"}
 REPORT_LIKE = {"build", "track-result"}  # records that start as built
@@ -241,6 +244,10 @@ def check_history(ledger_rel, rows, arts, rep):
             continue
         date, aid, frm, to, by = cells[:5]
         if aid.lower() == "artifact":
+            continue
+        if to == "escalation":
+            if blank(by) or is_skill(by):
+                rep.error(ledger_rel, ln, "escalation on %s must name the person it went to" % aid)
             continue
         if to == "takeover":
             if blank(by) or is_skill(by):
@@ -542,6 +549,8 @@ def main(argv=None) -> int:
         if n > 120:
             rep.warn(".switchyard/context.md", 1, "context file is %d lines, the cap is 120" % n)
 
+    waves_failed = False
+    wiki_failed = False
     order = {"ERROR": 0, "WARN": 1}
     for level, path, line, msg in sorted(rep.items, key=lambda i: (i[1], i[2], order[i[0]])):
         loc = "%s:%d" % (path, line) if line else path
@@ -554,17 +563,21 @@ def main(argv=None) -> int:
         wargs = [str(root)] + (["--strict"] if args.strict else [])
         print("--- waves")
         if waves_check.main(wargs) == 1:
-            return 1
+            waves_failed = True
     if (sdir / "wiki").is_dir():
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import wiki_check
         wargs = [str(root)] + (["--strict"] if args.strict else [])
         print("--- wiki")
         if wiki_check.main(wargs) == 1:
-            return 1
-    if errors or (args.strict and warns):
-        return 1
-    return 0
+            wiki_failed = True
+    failed = bool(errors or (args.strict and warns)) or waves_failed or wiki_failed
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import graph_check
+    print("--- graphs and traces")
+    if graph_check.main([str(root)] + (["--strict"] if args.strict else [])) == 1:
+        failed = True
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

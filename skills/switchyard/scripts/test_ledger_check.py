@@ -87,7 +87,7 @@ def main() -> int:
         edit(p, ".switchyard/SPEC-saved-views.md", "rev: 1", "rev: 2")
         led = p / ".switchyard" / "ledger.md"
         lt = led.read_text().replace("| SPEC-saved-views | spec | approved | 1 |", "| SPEC-saved-views | spec | approved | 2 |")
-        for f, was in (("DESIGN-saved-views", "approved"), ("UX-saved-views", "approved"), ("STORY-01-save-view", "done"), ("WAVES-saved-views", "approved"), ("GATE-W1-saved-views", "approved"), ("RESULT-W1A", "built"), ("RESULT-W1B", "built"), ("RESULT-W2A", "built"), ("RESULT-W2B", "built")):
+        for f, was in (("DESIGN-saved-views", "approved"), ("UX-saved-views", "approved"), ("STORY-01-save-view", "done"), ("STORY-02-list-views", "built"), ("STORY-C1-view-model", "done"), ("STORY-C2-url-format", "done"), ("WAVES-saved-views", "approved"), ("GATE-W1-saved-views", "approved"), ("RESULT-W1A", "built"), ("RESULT-W1B", "built"), ("RESULT-W2A", "built"), ("RESULT-W2B", "built")):
             lt = lt.replace(f"| {f} | ", f"| {f} | ", 1)
             import re as _re
             lt = _re.sub(rf"^\| {f} \| ([\w-]+) \| {was} \|", rf"| {f} | \1 | stale |", lt, flags=_re.M)

@@ -36,6 +36,9 @@ Write `.switchyard/WAVES-<epic>.md` from `templates/wave-plan.md`.
 7. Name the integration owner and the merge order for each wave.
 8. Stop at checkpoint C4b and show the wave table: wave, track, stories, owns, depends on.
 
+## Task graph
+Plan waves with a small task graph: plan the waves, assign tracks, check that no two tracks in a wave share a path and that dependencies point back, and loop back when a check fails. Follow the switchyard skill's `references/task-graphs.md`.
+
 ## Worktrees
 Each track works in its own worktree on its own branch, so parallel builders never edit the same checkout:
 
@@ -46,7 +49,7 @@ git worktree add ../<project>-w<wave><track> -b wave<wave>-track<track>
 The builder stays inside the paths its track owns. A change outside them is an escalation to `switchyard-replan`. Remove a worktree only after its wave gate is approved.
 
 ## Run a track
-The builder builds the track's stories in order, following `switchyard-build`, and loads only the track's context pack. Each read outside the pack is logged as an out-of-pack read (see below). When the track is built and reviewed, the builder writes a track result from `templates/track-result.md`: what changed, decisions, open issues, out-of-pack reads and wiki updates. It returns that result, never its transcript. It also copies each out-of-pack read into the ledger's Out-of-pack reads table, so the retro can count them without opening every result.
+The builder builds the track's stories in order, following `switchyard-build`, and loads only the track's context pack. Each read outside the pack is logged as an out-of-pack read (see below). When the track is built and reviewed, the builder writes a track result from `templates/track-result.md`: what changed, decisions, open issues, out-of-pack reads and wiki updates. It returns that result, never its transcript. The track runs its own task graph and fills the requirement trace, and the result is written only when every requirement the track owns is pass with evidence (see the switchyard skill's `references/task-graphs.md`). It also copies each out-of-pack read into the ledger's Out-of-pack reads table, so the retro can count them without opening every result.
 
 ## Wave gate
 At the end of a wave, the integration owner:

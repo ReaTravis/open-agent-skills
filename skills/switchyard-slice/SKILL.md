@@ -26,6 +26,9 @@ A story is one capability a person can see working. It is sized so one fresh bui
 6. Write the queue into the ledger.
 7. When two or more stories could be built at the same time, hand the approved queue to `switchyard-waves`, which groups them into waves and tracks. Sequential work can skip waves.
 
+## Task graph
+Lay out a small task graph for slicing: plan the slices, write the stories, check that every requirement check in the spec is covered by exactly one story, and loop back when coverage fails. Give each node an exit condition and a loop cap, as in the switchyard skill's `references/task-graphs.md`. Keep each story's Covers list exact, because the builder's requirement trace is checked against it.
+
 ## Revision mode
 Revision mode: when `switchyard-replan` routes here, edit the artifact in place, raise `rev`, keep every ID (never renumber), and list the changed IDs in the handoff block.
 

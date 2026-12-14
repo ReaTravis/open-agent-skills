@@ -22,7 +22,7 @@ One goal per session, in a fresh chat. The builder never marks anything done.
 6. Stop and escalate if a trigger fires: more files touched than expected, an external contract has to change, a requirement is ambiguous or contradicts another. Do not decide it silently. Use `switchyard-replan`.
 7. Run the full verification the story names. Paste the commands and their real results into the report. Never write "passes" without a run.
 8. If the story lists human steps, finish the code side, list what the person must still do under "Human steps remaining" in the report, and do not claim they are done.
-9. Do a self-check against each "Done when" line, then write the report from `templates/build-report.md`. Set the story to `built`.
+9. Do a self-check against each "Done when" line, then write the report from `templates/build-report.md`, including the task graph and the requirement trace. Set the story to `built` only when every requirement it covers is pass with evidence in the trace.
 
 ## Tracks and waves
 When the story belongs to a track in a wave plan (`WAVES-<epic>.md`):
@@ -31,6 +31,11 @@ When the story belongs to a track in a wave plan (`WAVES-<epic>.md`):
 - Before the track starts building, the previous wave's gate must be approved by a person.
 - After the track's stories are built and reviewed, write `.switchyard/RESULT-W<wave><track>.md` from the switchyard-waves skill's `templates/track-result.md`. Return that result, never the transcript.
 - Do not merge your track. The integration owner named in the plan does that at the wave gate.
+
+## Task graph and requirement trace
+Before step 1, write a small task graph for this story or change card: plan, do, check against the requirement IDs it covers, and loop back to do when a check fails. Follow the switchyard skill's `references/task-graphs.md` and start from `templates/task-graph.md`. Keep the graph inside the read list or context pack, and do not start other agents.
+Record the graph in the build report, or in `GRAPH-<story id>-r<round>.md` that pins the build report.
+Fill the requirement trace in the build report: one row per owned requirement, with the check, the evidence and pass or fail. Set the story to `built` only when every owned requirement is pass with evidence. If a node or the graph reaches its loop cap, stop, add an escalation row naming the person, and report which requirement is unmet.
 
 ## Limits
 - You may not edit the spec, design or interaction artifacts. Propose the change in the report and use replan.
@@ -57,3 +62,4 @@ It reports illegal status changes, approvals not made by a person, stale pins, m
 2. Baseline and final revisions are recorded, so review can inspect exactly that range.
 3. Context escapes and deviations are listed.
 4. Status is `built`. A person alone sets `done`.
+5. The requirement trace has every covered requirement with pass and evidence.

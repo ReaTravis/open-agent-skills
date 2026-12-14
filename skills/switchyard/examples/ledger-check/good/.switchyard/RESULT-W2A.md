@@ -44,6 +44,21 @@ Baseline a1b2c3d to e4f5a6b, branch wave2-trackA
 |---|---|
 | npm test | pass |
 
+## Task graph
+Graph loop cap: 4
+
+| Node | Kind | Exit condition | Covers | Max iterations | Iterations | Next |
+|---|---|---|---|---|---|---|
+| plan | plan | tasks listed in this report, each tied to a covered requirement | none | 1 | 1 | do |
+| do | do | the change is written and the narrow tests run | R-01/a | 3 | 1 | check |
+| check | check | every covered requirement passes with evidence | R-01/a | 3 | 1 | done, do |
+| done | end | the requirement trace shows pass with evidence for every covered requirement | R-01/a | 1 | 1 | none |
+
+## Requirement trace
+| Requirement | Check | Evidence | Result |
+|---|---|---|---|
+| R-01/a | npm test -- save-view | src/views/save/save.test.ts:42, 3 passed | pass |
+
 ## Handoff
 - Decided in conversation: none.
 - Options rejected, and why: none.

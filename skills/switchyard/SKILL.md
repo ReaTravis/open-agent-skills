@@ -47,6 +47,7 @@ Read the ledger and name the first match from this list. Say why in one line.
 - No self-delegation. A skill may fan out to helper agents one level deep, and only `switchyard-review` does so by default. A helper never starts another helper.
 - When a step needs a human judgment, ask one specific question with a recommended answer. Skip questions the repository can answer.
 - Wiki: when the wiki exists, read its index before creating an artifact or page, so work already done is not repeated. After a phase finishes, file the artifact into the wiki with the wiki skill. When an agent or a fresh session starts a phase, give it a context pack of at most 8 wiki pages.
+- Task graphs: every role lays out a small task graph inside its own context, checks its output against the requirement IDs it owns, and loops back on failure within a loop cap. Nothing is built, accepted or done until every owned requirement has a passing check with evidence. See `references/task-graphs.md`.
 - Team: when the Switchyard agents are installed, delegate each phase to the matching agent (analyst, product, architect, interaction designer, planner, builder, reviewer). Delegation is one level deep. Otherwise run each skill in this session. Checkpoints always come back to the person.
 
 ## Check the ledger

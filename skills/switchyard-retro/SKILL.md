@@ -14,6 +14,7 @@ A retro is useful when it changes a file. This one ends with edits to the projec
 ## Steps
 1. Count, from the ledger: review rounds per story, replans, light-lane escalations, context escapes, and stories whose read list changed.
    When the project uses waves, also count the out-of-pack rate per wave: rows in the Out-of-pack reads table divided by tracks built in that wave. A rising rate, or one track with several rows, is evidence that the slicing or the pack was wrong.
+   Also count escalation rows from loop-cap hits, and requirement trace entries that were missing, failing or without evidence.
 2. Find patterns. A finding with the same origin layer three times is a pattern. Group findings by the role that wrote the artifact at that origin layer, so a repeated flaw can be traced to one role's skill. A story with many context escapes is also a pattern. So is a wave whose out-of-pack rate is above one read per track, or higher than the wave before it.
 3. For each pattern, propose one change: a line in `.switchyard/context.md` (hard rule or known trap), a spec or story template tweak, or a triage question that would have caught it. Cite the evidence. When a pattern belongs to one role, propose it as a candidate for that role's skill and point to the self-improvement notes in the switchyard skill's references.
 4. Draft the retro from `templates/retro.md` in one page.
@@ -21,6 +22,9 @@ A retro is useful when it changes a file. This one ends with edits to the projec
 
 ## Checkpoint (C6)
 The person approves each proposed edit separately. Apply only approved ones.
+
+## Task graph
+Lay out a small task graph for this phase: plan, do, check that every proposal cites evidence and names the file it changes, and loop back when a check fails. Give each node an exit condition and a loop cap, and escalate to a person when a cap is hit, as described in the switchyard skill's `references/task-graphs.md`. Stay inside your context pack.
 
 ## Checkpoint protocol
 Stop here and show the person: what changed since the last checkpoint, the decisions only they can make, every assumption tagged [confirm], and the exit checklist with its result. They can:
